@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi KSP</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-900">
+  
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const slidesData = [
+      {
+        id: 1,
+        category: "Pembukaan",
+        title: "Transformasi Kurikulum SDN Karangnongko III TA 2026/2027",
+        subtitle: "Akar Tradisi, Sayap Masa Depan",
+        tagline: "Workshop Penyusunan dan Penetapan Kurikulum Satuan Pendidikan (KSP)",
+        regulation: "Berdasarkan Permendikdasmen No. 13 Tahun 2025 (Pembaruan No. 12 Tahun 2024)",
+        speaker: "Sri Lestari, S.Pd. SD (Kepala Sekolah)",
+        date: "Rabu, 8 Juli 2026",
+        location: "SDN Karangnongko III",
+        points: [
+          "Penyelarasan visi sekolah dengan regulasi nasional terbaru.",
+          "Integrasi kearifan lokal Daerah Istimewa Yogyakarta dengan tuntutan kompetensi abad ke-21.",
+          "Komitmen melahirkan lulusan berkarakter Pancasila yang adaptif terhadap teknologi."
+        ],
+        notes: "Buka sesi dengan menyapa komite dan pengawas. Tekankan bahwa Permendikdasmen No. 13 Tahun 2025 adalah landasan hukum mutakhir yang memberikan fleksibilitas penuh bagi SDN Karangnongko III untuk mendesain kurikulum yang berakar kuat pada nilai lokal namun bersayap global."
+      },
+      {
+        id: 2,
+        category: "Tim KSP",
+        title: "Arsitek & Tim Penyusun KSP",
+        subtitle: "Kolaborasi Pentahelix Pendidikan Karangnongko",
+        points: [],
+        team: {
+          leader: { name: "Sri Lestari, S.Pd. SD", role: "Penanggung Jawab / Kepala Sekolah" },
+          teachers: [
+            "Heri K.", "Leonella A.P.L.", "Endah R.", "Sumarsini", 
+            "Nur Afifah", "Mursih L.", "Eko Nani I."
+          ],
+          committee: "Tri Tuti Budi Santosa",
+          reviewer: "Tri Kundari, S.Pd., M.Pd. (Pengawas Sekolah & Korwil Biddik Purwosari)"
+        },
+        notes: "Apresiasi seluruh tim penyusun yang hadir. Sebutkan nama-nama guru satu per satu untuk membangun rasa kepemilikan (ownership) terhadap dokumen kurikulum ini. Jelaskan peran penting pengawas dan komite dalam penjaminan mutu."
+      },
+      {
+        id: 3,
+        category: "Analisis Konteks",
+        title: "Analisis Konteks & Karakteristik Sekolah",
+        subtitle: "Memetakan Ekosistem SDN Karangnongko III",
+        metrics: [
+          { label: "Profil Murid", value: "67 Siswa", detail: "33 Laki-laki, 34 Perempuan (Ekonomi Rp1-2 Juta)" },
+          { label: "SDM Pendidik", value: "10 Personel", detail: "1 KS, 7 Guru ASN Sertifikasi (1 Guru Penggerak), 2 Tendik" },
+          { label: "Sarana & Digital", value: "Internet Starlink", detail: "6 R Kelas Mandiri, Full Digital (ARKAS, SPMB, CBT)" },
+          { label: "Filosofi Landasan", value: "Harmonis", detail: "Hamemayu hayuning bawana (Menjaga keharmonisan)" }
+        ],
+        points: [
+          "Kondisi ekonomi wali murid heterogen dengan mayoritas berpenghasilan menengah ke bawah, menuntut efektivitas biaya pendidikan.",
+          "Kekuatan digital sangat prima dengan koneksi internet mandiri yang stabil untuk mendukung implementasi AI dan Koding sejak dini.",
+          "Filosofi Hamemayu hayuning bawana menjadi penuntun relasi sosial-spiritual di lingkungan sekolah."
+        ],
+        notes: "Jelaskan bahwa analisis konteks ini bukan sekadar angka di atas kertas, melainkan potret realitas sosiologis murid kita. Koneksi Starlink/CRI harus dimanfaatkan secara optimal untuk memecahkan hambatan geografis pembelajaran di Giripurwo."
+      },
+      {
+        id: 4,
+        category: "Rapor Pendidikan",
+        title: "Diagnosis Rapor Pendidikan 2025 (Kekuatan)",
+        subtitle: "PBD: Data Sebagai Kompas, Bukan Hakim",
+        points: [
+          "Capaian Literasi (A.1): Kategori BAIK (84,61%) - Mengalami lonjakan impresif sebesar +7,69% dari tahun sebelumnya.",
+          "Kualitas Pembelajaran (D.1): Kategori BAIK (66,05%) - Naik signifikan +11,05% terutama didorong oleh perbaikan manajemen kelas.",
+          "Kepemimpinan Instruksional (D.3): Skor 63,11 (+3,20) - Menunjukkan manajemen kurikulum sekolah yang berorientasi kuat pada hasil belajar peserta didik."
+        ],
+        isDashboard: true,
+        type: "strength",
+        notes: "Rayakan keberhasilan ini! Capaian Literasi yang baik merupakan modal dasar luar biasa. Berikan apresiasi kepada para guru kelas awal atas dedikasinya meningkatkan literasi dasar serta pengelolaan kelas yang semakin kondusif."
+      },
+      {
+        id: 5,
+        category: "Rapor Pendidikan",
+        title: "Diagnosis Rapor Pendidikan 2025 (Tantangan Kritis)",
+        subtitle: "Membedah Lubang Kurikulum & Kerentanan Murid",
+        points: [
+          "Krisis Numerasi (A.2): Kategori SEDANG (69,23%) - Memiliki celah kritis pada domain Aljabar (Skor rendah 44,13) dan Geometri.",
+          "Penurunan Karakter (A.3): Grafik menurun terutama pada aspek Kreativitas (-5,61) dan Nalar Kritis (-2,40).",
+          "Iklim Keamanan (D.4): Alarm bahaya! Penurunan signifikan pada rasa aman dari perundungan (-30,77%) dan kesejahteraan psikologis (well-being) murid (-12,84%).",
+          "Darurat Sanitasi (E.7): Skor memprihatinkan 48,75 (KURANG), menempatkan kita di peringkat 81-100% terbawah secara nasional."
+        ],
+        isDashboard: true,
+        type: "challenge",
+        notes: "Gunakan nada bicara yang reflektif dan serius. Penurunan rasa aman siswa dari perundungan (-30.77%) adalah darurat yang harus direspon seketika. Sanitasi yang buruk juga memengaruhi kenyamanan belajar harian anak-anak."
+      },
+      {
+        id: 6,
+        category: "Rencana Aksi",
+        title: "Rencana Aksi Pembenahan (ARKAS 2025/2026)",
+        subtitle: "Intervensi Tepat Sasaran Berbasis Anggaran",
+        points: [
+          "Revitalisasi Numerasi: Membedah domain Aljabar secara kolektif di KKG sekolah serta memproduksi media ajar visual konkret.",
+          "Restorasi Keamanan & Karakter: Pembentukan Tim Pencegahan dan Penanganan Kekerasan (TPPK), sosialisasi agen perubahan Roots, dan integrasi P5 bernalar kritis.",
+          "Darurat Sanitasi: Rehabilitasi toilet siswa secara bertahap dan penyediaan sumber air bersih layak pakai."
+        ],
+        allocations: [
+          { name: "Pencegahan Kekerasan / SRA", percentage: 70, color: "bg-red-500" },
+          { name: "Kompetensi Guru (Numerasi/Karakter)", percentage: 40, color: "bg-amber-500" },
+          { name: "Darurat Sanitasi (Fasilitas)", percentage: 20, color: "bg-emerald-500" }
+        ],
+        notes: "Sampaikan rasionalisasi anggaran ARKAS. Jelaskan mengapa 70% program difokuskan pada iklim aman/SRA (Sekolah Ramah Anak) demi memulihkan kebahagiaan belajar siswa kita."
+      },
+      {
+        id: 7,
+        category: "Kompas Pendidikan",
+        title: "Kompas Pendidikan: Visi, Misi, & Tujuan",
+        subtitle: "Arah Haluan Langkah SDN Karangnongko III",
+        points: [
+          "Visi Sekolah: 'Terwujudnya Peserta Didik yang Beriman Bertaqwa, Cerdas, Terampil, Berbudaya, Berkarakter sesuai Profil Pelajar Pancasila'.",
+          "Misi Utama: Menerapkan pembelajaran terdiferensiasi, mendongkrak literasi-numerasi secara holistik, menguatkan fondasi koding/AI sejak dini, dan melestarikan seni budaya lokal DIY.",
+          "Tujuan Lulusan: Siswa menguasai 6 literasi dasar, memiliki daya lenting (resiliensi) tinggi, menjunjung tinggi toleransi, dan peduli kelestarian lingkungan."
+        ],
+        notes: "Visi ini harus dihafal dan dihayati oleh seluruh warga sekolah. Tekankan kata 'Cerdas Berbudaya' sebagai jembatan antara kemampuan intelektual global dengan adab budaya lokal Jogja."
+      },
+      {
+        id: 8,
+        category: "Struktur Kurikulum",
+        title: "Arsitektur Pengorganisasian Pembelajaran Holistik",
+        subtitle: "Struktur Kurikulum Merdeka yang Seimbang",
+        points: [
+          "Intrakurikuler: Berfokus pada penguasaan materi esensial mata pelajaran (Fase A, B, C) dengan pendekatan terdiferensiasi.",
+          "Kokurikuler: Pembelajaran kontekstual melalui Projek Penguatan Profil Pelajar Pancasila (P5) dan penerapan Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH).",
+          "Ekstrakurikuler: Penyaluran minat khusus, bakat seni, olahraga, dan kecakapan hidup (life skills).",
+          "Budaya Sekolah: Habituasi nilai-nilai luhur dan kearifan lokal Kejogjaan yang dilakukan secara konsisten setiap hari."
+        ],
+        notes: "Gambarkan bahwa keempat elemen ini saling mengikat. Tidak boleh ada satu pun elemen yang dikesampingkan karena kurikulum yang baik memperlakukan anak seutuhnya (Holistik)."
+      },
+      {
+        id: 9,
+        category: "Intrakurikuler",
+        title: "Intrakurikuler: Keseimbangan Tradisi & Inovasi",
+        subtitle: "Mengakar Kuat, Menembus Batas",
+        points: [
+          "Akar Tradisi (Muatan Lokal): Pembelajaran Bahasa Jawa wajib (Pergub DIY No. 64/2013) serta integrasi nilai luhur Kejogjaan dalam kehidupan kelas.",
+          "Sayap Global (Keterampilan Masa Depan): Pengenalan Bahasa Inggris di semua tingkatan kelas serta literasi dasar Koding & Kecerdasan Artifisial (AI).",
+          "Pendekatan Fase:",
+          " - Fase A (Kelas I-II): Penguatan transisi PAUD-SD dan kemampuan calistung mendasar.",
+          " - Fase B (Kelas III-IV): Transisi menuju pemahaman konseptual dan eksplorasi lingkungan.",
+          " - Fase C (Kelas V-VI): Penguatan nalar kritis tingkat tinggi serta kesiapan ujian jenjang SMP."
+        ],
+        notes: "Meskipun kita berada di pedesaan Giripurwo, anak-anak kita berhak mengenal AI dan Koding. Kita memanfaatkan lab Chromebook dan internet Starlink agar mereka tidak tertinggal dengan sekolah perkotaan."
+      },
+      {
+        id: 10,
+        category: "Kokurikuler",
+        title: "Kokurikuler: Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH)",
+        subtitle: "Karakter Unggul Lewat Habituasi Terukur",
+        points: [
+          "Latar Belakang: Menjawab penurunan karakter (Kreativitas & Nalar Kritis) pada Rapor Pendidikan.",
+          "7 Kebiasaan Pokok: 1) Bangun Pagi, 2) Beribadah, 3) Berolahraga, 4) Makan Sehat, 5) Gemar Belajar, 6) Bermasyarakat, dan 7) Tidur Cepat.",
+          "Sistem Evaluasi Harian: Pemantauan mandiri menggunakan jurnal harian digital/cetak berskala 1-4 (Belum Terbiasa s.d. Sangat Terbiasa) dibantu validasi orang tua.",
+          "Diferensiasi Perlakuan: Kelas I-II fokus pembiasaan terpandu, Kelas III-IV fokus pada kemandirian, Kelas V-VI diarahkan menjadi mentor adik kelas."
+        ],
+        notes: "Ini adalah program andalan kita. Jelaskan cara pengisian jurnal 7KAIH ini kepada guru kelas agar mereka bisa mensosialisasikannya ke wali murid pada pertemuan paguyuban kelas."
+      },
+      {
+        id: 11,
+        category: "Kokurikuler",
+        title: "Kokurikuler: Projek Lintas Disiplin Ilmu (P5)",
+        subtitle: "Peta Projek Penguatan Profil Pelajar Pancasila per Fase",
+        points: [
+          "Fase A (Kelas I-II) - Tema 'Generasi Sehat' & 'Aku Cinta Indonesia': Membuat pot daur ulang dari botol bekas untuk tanaman obat sekolah serta belajar menghargai keragaman teman sekelas.",
+          "Fase B (Kelas III-IV) - Tema 'Gaya Hidup Berkelanjutan' & 'Kearifan Lokal': Kampanye hemat air bersih, pembuatan pupuk organik sederhana dari sampah daun, serta pameran jajanan pasar tradisional khas Giripurwo.",
+          "Fase C (Kelas V-VI) - Tema 'Inovasi' & 'Bhinneka Tunggal Ika': Pembuatan Ecobrick untuk bangku taman, kampanye digital hemat energi, serta pagelaran busana adat daur ulang dan seni tari lokal."
+        ],
+        notes: "Rancang proyek P5 yang murah meriah namun kaya makna. Hindari proyek yang memberatkan wali murid secara finansial. Fokuskan pada pemecahan masalah nyata di lingkungan Giripurwo."
+      },
+      {
+        id: 12,
+        category: "Ekstrakurikuler",
+        title: "Ekstrakurikuler: Merawat Bakat, Mendulang Prestasi",
+        subtitle: "Ruang Ekspresi dan Pengembangan Potensi Unik Siswa",
+        points: [
+          "Gerakan Pramuka: Penyelarasan materi syarat kecakapan umum (SKU) bermuatan lokal DIY, menargetkan minimal 25% siswa mencapai predikat Pramuka Garuda/Istimewa.",
+          "Seni dan Budaya Jawa: Pelatihan karawitan menggunakan perangkat gamelan 'Manggala Gita Nada', seni tari klasik Yogyakarta, serta pengenalan dasar membatik.",
+          "Kecakapan Khusus: Kelas menulis kreatif (cipta cerpen & komik), serta bimbingan intensif Tilawatil Qur'an (TPA/MTQ) tingkat kapanewon."
+        ],
+        notes: "Gamelan 'Manggala Gita Nada' harus selalu berbunyi. Ini adalah kebanggaan SDN Karangnongko III. Hubungkan latihan gamelan dengan pembentukan karakter kolaborasi dan konsentrasi anak."
+      },
+      {
+        id: 13,
+        category: "Budaya Sekolah",
+        title: "Budaya Sekolah & Nadi Kehidupan 'Ngajeni'",
+        subtitle: "Menghidupkan Karakter Luhur Sepanjang Hari",
+        points: [
+          "Habituasi Pagi: Sambutan hangat guru dengan 5S, menyanyikan Lagu Indonesia Raya 3 Stanza, doa bersama, literasi senyap 15 menit, dan jalan sehat mingguan.",
+          "Hari Khusus Tematik:",
+          " - Kamis Jawa: Penggunaan bahasa Jawa penuh sepanjang hari dan pelaksanaan ibadah sholat dhuha berjamaah.",
+          " - Jumat Bersih/Sehat: Aksi gotong royong membersihkan lingkungan dan merawat taman sekolah.",
+          "Filosofi Praktis 'Ngajeni': Penerapan tata krama fisik saat berinteraksi: Ngapurancang (sikap tangan), Jempol (menunjuk sopan), serta pembiasaan kata ajaib (Nuwun sewu, Nyuwun pangapunten, lan Inggih)."
+        ],
+        notes: "Peragakan sikap 'Ngapurancang' di depan guru-guru. Jelaskan bahwa budi pekerti tidak diajarkan lewat hafalan soal, melainkan lewat keteladanan fisik dan bahasa yang konsisten dari gurunya."
+      },
+      {
+        id: 14,
+        category: "Pedagogi Utama",
+        title: "Pedagogi Utama: Deep Learning (Pembelajaran Mendalam)",
+        subtitle: "Menggeser Pembelajaran dari Hafalan Menuju Pemahaman",
+        points: [
+          "Prinsip 3M Pembelajaran Mendalam:",
+          " 1. Bermakna (Olah Pikir): Mengaitkan materi ajar dengan konteks nyata perdesaan Giripurwo agar murid paham manfaat belajarnya.",
+          " 2. Berkesadaran (Olah Hati): Mendorong refleksi mandiri siswa, membangun rasa penasaran intelektual, dan tanggung jawab belajar.",
+          " 3. Menggembirakan (Olah Rasa): Menciptakan iklim kelas aman, bebas dari rasa takut salah, di mana tantangan dianggap sebagai kesempatan bertumbuh.",
+          "Strategi Guru: Meninggalkan ceramah pasif. Wajib menerapkan pembelajaran berbasis inkuiri, penyelesaian masalah, STEAM, dan kerja kelompok kolaboratif."
+        ],
+        notes: "Deep Learning adalah kunci melawan rendahnya nilai numerasi dan karakter. Guru harus berperan sebagai fasilitator, bukan penceramah tunggal. Beri ruang anak untuk bertanya 'Mengapa' dan 'Bagaimana'."
+      },
+      {
+        id: 15,
+        category: "Perencanaan Guru",
+        title: "Siklus Perencanaan Pembelajaran Guru",
+        subtitle: "Kerangka Kerja Profesional Guru SDN Karangnongko III",
+        points: [
+          "1. Analisis CP: Bedah Capaian Pembelajaran nasional secara mendalam, sesuaikan dengan kecepatan belajar 67 murid kita.",
+          "2. Desain TP & ATP: Susun Alur Tujuan Pembelajaran secara logis-hierarkis dari yang konkret ke abstrak secara runut.",
+          "3. Rancang Modul & Asesmen: Ciptakan skenario belajar yang menyenangkan beserta instrumen penilaian autentik sebelum mengajar.",
+          "4. Eksekusi & Refleksi: Terapkan di kelas, lalu bawa kendala pengajaran ke KKG intern untuk dicari jalan keluarnya bersama-sama."
+        ],
+        notes: "Tekankan bahwa administrasi mengajar (modul ajar) harus menjadi kompas guru di kelas, bukan beban administratif kosong yang hanya dicetak untuk dinilai kepala sekolah."
+      },
+      {
+        id: 16,
+        category: "Sistem Asesmen",
+        title: "Sistem Asesmen yang Memanusiakan Murid",
+        subtitle: "Menilai untuk Membimbing, Bukan Memberi Label",
+        points: [
+          "Asesmen Formatif Awal (Diagnostik): Dilakukan di awal bab untuk memetakan kesiapan belajar guna melayani diferensiasi instruksional.",
+          "Asesmen Formatif Proses: Umpan balik langsung saat belajar lewat observasi perilaku, rubrik antarteman, dan jurnal perkembangan (Sangat vital untuk memantau 7KAIH).",
+          "Asesmen Sumatif: Validasi pencapaian akhir bab/fase yang dirancang selaras dengan Asesmen Standar Pendidikan Daerah (ASPD).",
+          "Kriteria Ketercapaian (KKTP): Tidak menggunakan angka mutlak KKM tunggal. Penilaian berbasis deskripsi kualitatif (Baru Berkembang, Layak, Cakap, Mahir) dan skala interval adaptif."
+        ],
+        notes: "Asesmen tidak boleh membuat anak stres. Gunakan kalimat umpan balik positif. Hindari memberi cap 'bodoh' atau 'malas' berdasarkan skor sumatif semata."
+      },
+      {
+        id: 17,
+        category: "Kemitraan",
+        title: "Jaringan Kemitraan Strategis Sekolah",
+        subtitle: "Pendidikan Adalah Tanggung Jawab Seluruh Desa",
+        points: [
+          "Kesehatan: Puskesmas Purwosari (Pemberian Imunisasi BIAS & pemeriksaan kesehatan dasar berkala).",
+          "Literasi & Akademik: Perpustakaan Kalurahan Giripurwo dan SMKN 1 Purwosari untuk sirkulasi pinjam silang buku bacaan anak.",
+          "Keamanan & Mitigasi: Polsek Purwosari untuk edukasi anti-perundungan serta BPBD/FPRB untuk pembentukan Sekolah Aman Bencana.",
+          "Sosial Budaya: Pemerintah Kalurahan Giripurwo untuk fasilitasi gamelan kebudayaan dan Karang Taruna Widoro untuk kegiatan sosial.",
+          "Edukasi Finansial: Kerja sama dengan BMT Giri Artha Syariah untuk program gemar menabung sejak dini bagi siswa."
+        ],
+        notes: "Tunjukkan bahwa sekolah kita tidak berdiri sendiri di tengah hutan. Kita dikelilingi mitra-mitra hebat di Purwosari yang siap diajak kolaborasi demi kemajuan 67 anak didik kita."
+      },
+      {
+        id: 18,
+        category: "Mutu & SDM",
+        title: "Penjaminan Mutu & Pengembangan Profesional Pendidik",
+        subtitle: "Guru Belajar, Murid Bersinar",
+        points: [
+          "Supervisi Akademik Klinis: Pendampingan kelas oleh Kepala Sekolah dan Pengawas minimal 2 kali dalam satu semester yang difokuskan pada penerapan metode Deep Learning.",
+          "Evaluasi Dokumen KSP: Tinjauan berkala efektivitas struktur kurikulum bersama tim pengembang dan komite setiap akhir semester.",
+          "Optimalisasi KKG Intern: Pertemuan rutin terjadwal setiap hari Kamis-Jumat pada minggu ketiga untuk membedah modul ajar dan kesulitan siswa.",
+          "Prioritas Pelatihan Mandiri 2026: Pemanfaatan Platform Merdeka Mengajar (PMM) untuk topik Koding dasar, AI dalam pembelajaran, dan Asesmen Inklusif."
+        ],
+        notes: "Jangan jadikan supervisi sebagai momok menakutkan bagi guru. Jadikan supervisi sebagai ruang curhat profesional untuk memperbaiki kualitas mengajar kita bersama."
+      },
+      {
+        id: 19,
+        category: "Sintesis",
+        title: "Sintesis: Rumah Masa Depan SDN Karangnongko III",
+        subtitle: "Mengintegrasikan Seluruh Komponen Kurikulum",
+        points: [
+          "Atap (Target Akhir): Melahirkan generasi Profil Pelajar Pancasila yang tangguh, adaptif, serta unggul dalam literasi dan numerasi.",
+          "Pilar Penopang (Proses): Pelaksanaan Kurikulum Merdeka yang solid (Intra, Ko-7KAIH, Ekstra) digerakkan dengan pedagogi Deep Learning yang humanis.",
+          "Pondasi Utama (Nilai): Nilai luhur filosofi Ngajeni dan kelestarian alam Hamemayu hayuning bawana, ditopang erat oleh jejaring kemitraan desa."
+        ],
+        isSynthesis: true,
+        notes: "Gunakan visualisasi interaktif 'Rumah Joglo' di bawah ini untuk merangkum seluruh materi workshop secara visual. Ini adalah slide klimaks sebelum penutupan."
+      },
+      {
+        id: 20,
+        category: "Penutup",
+        title: "Penutup & Komitmen Bersama",
+        subtitle: "Sebuah Janji Kolektif untuk 67 Tunas Bangsa",
+        points: [
+          "Pesan Kunci: 'Mengakar pada tradisi Kejogjaan, menjangkau inovasi masa depan.'",
+          "Pernyataan Komitmen: Dokumen KSP SDN Karangnongko III Tahun Ajaran 2026/2027 bukan sekadar tumpukan kertas administratif, melainkan janji suci kita bersama untuk menyajikan pembelajaran yang Bermakna, Berkesadaran, dan Menggembirakan bagi seluruh anak didik di Giripurwo.",
+          "Terima Kasih atas Dedikasi, Gotong Royong, dan Kerja Keras Kita Semua!"
+        ],
+        notes: "Ajak seluruh peserta workshop berdiri atau bertepuk tangan bersama. Akhiri dengan keyakinan penuh bahwa SDN Karangnongko III siap menjadi mercusuar pendidikan berkarakter di Kapanewon Purwosari."
+      }
+    ];
+
+    function App() {
+      const [currentSlide, setCurrentSlide] = useState(0);
+      const [isPresenting, setIsPresenting] = useState(false);
+      const [showNotes, setShowNotes] = useState(true);
+      const [searchQuery, setSearchQuery] = useState("");
+      const [isPlaying, setIsPlaying] = useState(false);
+      
+      const [habits, setHabits] = useState([
+        { id: 1, name: "Bangun Pagi", score: 4 },
+        { id: 2, name: "Beribadah", score: 4 },
+        { id: 3, name: "Berolahraga", score: 3 },
+        { id: 4, name: "Makan Sehat", score: 2 },
+        { id: 5, name: "Gemar Belajar", score: 3 },
+        { id: 6, name: "Bermasyarakat", score: 4 },
+        { id: 7, name: "Tidur Cepat", score: 3 }
+      ]);
+
+      const [touchStart, setTouchStart] = useState(null);
+      const [touchEnd, setTouchEnd] = useState(null);
+      const minSwipeDistance = 50;
+
+      const onTouchStart = (e) => {
+        setTouchEnd(null);
+        setTouchStart(e.targetTouches[0].clientX);
+      };
+
+      const onTouchMove = (e) => {
+        setTouchEnd(e.targetTouches[0].clientX);
+      };
+
+      const onTouchEnd = () => {
+        if (!touchStart || !touchEnd) return;
+        const distance = touchStart - touchEnd;
+        const isLeftSwipe = distance > minSwipeDistance;
+        const isRightSwipe = distance < -minSwipeDistance;
+        if (isLeftSwipe) {
+          handleNext();
+        } else if (isRightSwipe) {
+          handlePrev();
+        }
+      };
+
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'Space') {
+            e.preventDefault();
+            handleNext();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handlePrev();
+          } else if (e.key === 'Escape') {
+            setIsPresenting(false);
+          }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+      }, [currentSlide]);
+
+      useEffect(() => {
+        let interval = null;
+        if (isPlaying) {
+          interval = setInterval(() => {
+            handleNext();
+          }, 5000);
+        } else {
+          clearInterval(interval);
+        }
+        return () => clearInterval(interval);
+      }, [isPlaying, currentSlide]);
+
+      const handleNext = () => {
+        setCurrentSlide((prev) => (prev < slidesData.length - 1 ? prev + 1 : 0));
+      };
+
+      const handlePrev = () => {
+        setCurrentSlide((prev) => (prev > 0 ? prev - 1 : slidesData.length - 1));
+      };
+
+      const toggleHabitScore = (id) => {
+        setHabits(prev => prev.map(h => {
+          if (h.id === id) {
+            const nextScore = h.score < 4 ? h.score + 1 : 1;
+            return { ...h, score: nextScore };
+          }
+          return h;
+        }));
+      };
+
+      const calculateAverageKAIH = () => {
+        const total = habits.reduce((acc, curr) => acc + curr.score, 0);
+        return (total / habits.length).toFixed(1);
+      };
+
+      const filteredSlides = slidesData.filter(slide => 
+        slide.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        slide.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        slide.category.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      const copySlideText = (slide) => {
+        const textContent = `=== ${slide.category} : SLIDE ${slide.id} ===\n${slide.title}\n${slide.subtitle}\n---------------------------------------------\n${slide.points.join('\n')}\n${slide.regulation ? `Regulasi: ${slide.regulation}` : ''}\n${slide.speaker ? `Pemateri: ${slide.speaker}` : ''}\n=== Catatan Fasilitator ===\n${slide.notes}`;
+        
+        const textarea = document.createElement('textarea');
+        textarea.value = textContent;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          alert(`Konten Slide ${slide.id} berhasil disalin ke papan klip!`);
+        } catch (err) {
+          console.error('Gagal menyalin teks', err);
+        }
+        document.body.removeChild(textarea);
+      };
+
+      const activeSlide = slidesData[currentSlide];
+
+      return (
+        <div className="min-h-screen bg-slate-900 text-slate-100 font-sans flex flex-col selection:bg-amber-500 selection:text-slate-900">
+          
+          {/* HEADER UTAMA */}
+          <header className="bg-slate-950 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-40">
+            <div className="flex items-center gap-3">
+              {/* LOGO SEKOLAH DARI GOOGLE DRIVE */}
+              <img 
+                src="https://lh3.googleusercontent.com/d/1aC41q6t4KHR3unugQ18YK3Lk_MxaimiW" 
+                alt="Logo Sekolah" 
+                className="w-12 h-12 object-contain bg-white rounded-lg shadow-lg p-0.5"
+              />
+              <div>
+                <h1 className="text-base font-bold text-amber-400 tracking-wide">SDN KARANGNONGKO III</h1>
+                <p className="text-xs text-slate-400">Penyusunan Kurikulum Satuan Pendidikan (KSP) TA 2026/2027</p>
+                {/* IDENTITAS PEMBUAT APLIKASI */}
+                <p className="text-[10px] text-slate-500 font-medium tracking-wide">Designer Aplikasi: Heri Kuswanta, S. Pd</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 flex-grow max-w-md mx-auto md:mx-0">
+              <div className="relative w-full">
+                <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+                <input
+                  type="text"
+                  placeholder="Cari materi slide..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-4 py-1.5 bg-slate-900 border border-slate-700 rounded-full text-xs text-slate-200 focus:outline-none focus:border-amber-500 transition-colors"
+                />
+                {searchQuery && (
+                  <button onClick={() => setSearchQuery("")} className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-white">
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={() => setIsPlaying(!isPlaying)}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${isPlaying ? 'bg-amber-500 text-slate-950 hover:bg-amber-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+              >
+                {isPlaying ? (
+                  <React.Fragment>
+                    <span className="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+                    <span>Pause Autoplay</span>
+                  </React.Fragment>
+                ) : (
+                  <React.Fragment>
+                    <span>▶ Play Slideshow</span>
+                  </React.Fragment>
+                )}
+              </button>
+              
+              <button
+                onClick={() => setIsPresenting(!isPresenting)}
+                className="bg-amber-500 text-slate-950 hover:bg-amber-400 px-4 py-1.5 rounded-full text-xs font-bold transition-all shadow-md shadow-amber-500/10 flex items-center gap-1.5"
+              >
+                <span>📺</span>
+                <span>{isPresenting ? 'Keluar Mode Presentasi' : 'Mode Layar Penuh'}</span>
+              </button>
+            </div>
+          </header>
+
+          {/* BODY WORKSPACE */}
+          <div className={`flex flex-col lg:flex-row flex-grow ${isPresenting ? 'p-0 bg-slate-950' : 'p-4 md:p-6 gap-6'}`}>
+            
+            {/* SIDEBAR DAFTAR SLIDE */}
+            {!isPresenting && (
+              <aside className="w-full lg:w-80 bg-slate-950/50 border border-slate-800 rounded-2xl p-4 flex flex-col max-h-[calc(100vh-120px)] overflow-y-auto">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-xs font-bold tracking-wider text-slate-400 uppercase">Daftar Slide ({filteredSlides.length})</h2>
+                  {searchQuery && <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full">Filtered</span>}
+                </div>
+                <div className="space-y-2 flex-grow overflow-y-auto pr-1">
+                  {(searchQuery ? filteredSlides : slidesData).map((slide, index) => {
+                    const isRealActive = slide.id - 1 === currentSlide;
+                    return (
+                      <button
+                        key={slide.id}
+                        onClick={() => {
+                          const realIndex = slidesData.findIndex(s => s.id === slide.id);
+                          setCurrentSlide(realIndex);
+                        }}
+                        className={`w-full text-left p-3 rounded-xl transition-all border ${
+                          isRealActive 
+                            ? 'bg-amber-500/10 border-amber-500/50 text-white' 
+                            : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-[10px] font-mono text-amber-500">Slide {slide.id}</span>
+                          <span className="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{slide.category}</span>
+                        </div>
+                        <h3 className="text-xs font-semibold line-clamp-1">{slide.title}</h3>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            )}
+
+            {/* CONTAINER UTAMA SLIDE */}
+            <main 
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+              className={`flex-grow flex flex-col justify-between ${
+                isPresenting 
+                  ? 'h-screen p-8 md:p-12 bg-gradient-to-b from-slate-950 to-slate-900' 
+                  : 'bg-slate-950/40 border border-slate-800 rounded-2xl p-6 min-h-[500px]'
+              }`}
+            >
+              <div className="flex-grow flex flex-col justify-center">
+                
+                {/* Header Mini Slide */}
+                <div className="flex items-center justify-between mb-6 border-b border-slate-800/60 pb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="bg-amber-500/20 text-amber-400 text-xs px-3 py-1 rounded-full font-mono font-bold">
+                      SLIDE {activeSlide.id} / 20
+                    </span>
+                    <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                      | &nbsp;{activeSlide.category}
+                    </span>
+                  </div>
+                  <div className="flex gap-2">
+                    <button 
+                      onClick={() => setShowNotes(!showNotes)}
+                      className="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1 rounded-lg text-xs transition-colors flex items-center gap-1"
+                    >
+                      📝 {showNotes ? 'Sembunyikan Catatan' : 'Tampilkan Catatan'}
+                    </button>
+                    <button 
+                      onClick={() => copySlideText(activeSlide)}
+                      className="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1 rounded-lg text-xs transition-colors flex items-center gap-1"
+                    >
+                      📋 Salin Konten
+                    </button>
+                  </div>
+                </div>
+
+                {/* MAIN CONTENT DISPLAY */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-4">
+                  
+                  {/* SISI KIRI: JUDUL DAN TEKS UTAMA */}
+                  <div className={`col-span-12 ${activeSlide.isDashboard || activeSlide.allocations || activeSlide.id === 10 || activeSlide.isSynthesis || activeSlide.team || activeSlide.metrics ? 'lg:col-span-6' : 'lg:col-span-12'} space-y-4`}>
+                    
+                    {activeSlide.id === 1 && (
+                      <div className="inline-block bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+                        Tahun Pelajaran 2026 / 2027
+                      </div>
+                    )}
+
+                    <h2 className={`${isPresenting ? 'text-4xl md:text-5xl' : 'text-3xl'} font-extrabold text-white mb-4 leading-tight`}>
+                      {activeSlide.title}
+                    </h2>
+                    
+                    <h3 className={`${isPresenting ? 'text-2xl' : 'text-xl'} text-amber-400 font-semibold mb-6`}>
+                      {activeSlide.subtitle}
+                    </h3>
+                    
+                    {activeSlide.tagline && (
+                      <p className="text-lg italic text-slate-300 mb-4">{activeSlide.tagline}</p>
+                    )}
+
+                    {activeSlide.points && activeSlide.points.length > 0 && (
+                      <ul className="space-y-4 mt-6">
+                        {activeSlide.points.map((pt, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <span className="text-amber-500 mt-1 flex-shrink-0">✦</span>
+                            <span className="text-slate-200 leading-relaxed text-sm md:text-base">{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {activeSlide.regulation && (
+                      <div className="mt-8 p-3 border border-slate-700 rounded-lg bg-slate-800/30 text-sm text-slate-300">
+                        <strong>Regulasi:</strong> {activeSlide.regulation}
+                      </div>
+                    )}
+                    
+                    {activeSlide.speaker && (
+                      <div className="mt-4 p-3 border border-slate-700 rounded-lg bg-slate-800/30 text-sm text-slate-300">
+                        <strong>Pemateri:</strong> {activeSlide.speaker}
+                      </div>
+                    )}
+
+                  </div>
+
+                  {/* SISI KANAN: KONTEN VISUAL / DASHBOARD KHUSUS */}
+                  {(activeSlide.isDashboard || activeSlide.allocations || activeSlide.id === 10 || activeSlide.isSynthesis || activeSlide.team || activeSlide.metrics) && (
+                    <div className="col-span-12 lg:col-span-6">
+                      <div className="bg-slate-800/40 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                        
+                        {/* Render Team */}
+                        {activeSlide.team && (
+                          <div className="space-y-4">
+                            <div className="p-4 bg-slate-900 rounded-xl border border-slate-700 text-center">
+                              <p className="text-xs text-slate-400 uppercase font-bold mb-1">Penanggung Jawab</p>
+                              <p className="text-amber-400 font-bold">{activeSlide.team.leader.name}</p>
+                            </div>
+                            <div className="p-4 bg-slate-900 rounded-xl border border-slate-700 text-center">
+                              <p className="text-xs text-slate-400 uppercase font-bold mb-2">Tim Guru</p>
+                              <div className="flex flex-wrap gap-2 justify-center">
+                                {activeSlide.team.teachers.map((teacher, i) => (
+                                  <span key={i} className="px-2 py-1 bg-slate-800 text-slate-200 text-xs rounded-md">{teacher}</span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Render Metrics Analisis Konteks */}
+                        {activeSlide.metrics && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {activeSlide.metrics.map((metric, i) => (
+                              <div key={i} className="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <p className="text-xs text-slate-400 uppercase font-bold mb-1">{metric.label}</p>
+                                <p className="text-lg text-amber-400 font-bold mb-1">{metric.value}</p>
+                                <p className="text-xs text-slate-300">{metric.detail}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Render Dashboard Rapor Pendidikan */}
+                        {activeSlide.isDashboard && (
+                          <div className="flex flex-col items-center justify-center p-8">
+                            <div className={`w-32 h-32 rounded-full flex items-center justify-center border-4 ${activeSlide.type === 'strength' ? 'border-emerald-500 text-emerald-400 bg-emerald-500/10' : 'border-rose-500 text-rose-400 bg-rose-500/10'}`}>
+                              <span className="text-4xl font-bold">{activeSlide.type === 'strength' ? '📈' : '⚠️'}</span>
+                            </div>
+                            <h4 className={`mt-4 font-bold text-lg ${activeSlide.type === 'strength' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                              {activeSlide.type === 'strength' ? 'Area Kekuatan' : 'Area Evaluasi'}
+                            </h4>
+                          </div>
+                        )}
+
+                        {/* Render Alokasi Dana ARKAS */}
+                        {activeSlide.allocations && (
+                          <div className="space-y-4">
+                            <h4 className="text-sm font-bold text-slate-300 mb-4 uppercase text-center">Proporsi Prioritas ARKAS</h4>
+                            {activeSlide.allocations.map((alloc, i) => (
+                              <div key={i} className="space-y-1">
+                                <div className="flex justify-between text-xs font-semibold">
+                                  <span>{alloc.name}</span>
+                                  <span>{alloc.percentage}%</span>
+                                </div>
+                                <div className="w-full bg-slate-900 rounded-full h-3">
+                                  <div className={`${alloc.color} h-3 rounded-full`} style={{ width: `${alloc.percentage}%` }}></div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Render 7KAIH Interaktif */}
+                        {activeSlide.id === 10 && (
+                          <div className="space-y-3">
+                            <h4 className="text-sm font-bold text-slate-300 mb-2 uppercase text-center">Simulasi Jurnal 7KAIH</h4>
+                            {habits.map((habit) => (
+                              <div key={habit.id} className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
+                                <span className="text-xs font-semibold">{habit.name}</span>
+                                <div className="flex gap-1">
+                                  {[1, 2, 3, 4].map(score => (
+                                    <button 
+                                      key={score}
+                                      onClick={() => toggleHabitScore(habit.id)}
+                                      className={`w-6 h-6 rounded-md text-[10px] font-bold ${habit.score >= score ? 'bg-amber-500 text-slate-900' : 'bg-slate-800 text-slate-500'}`}
+                                    >
+                                      {score}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                            <div className="mt-4 text-center">
+                              <p className="text-xs text-slate-400 mb-1">Rata-rata Skor:</p>
+                              <p className="text-xl font-bold text-amber-400">{calculateAverageKAIH()} / 4.0</p>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Render Sintesis Joglo */}
+                        {activeSlide.isSynthesis && (
+                          <div className="flex flex-col items-center justify-center space-y-2 py-4">
+                            {/* Atap */}
+                            <div className="w-4/5 h-16 bg-amber-500 rounded-t-full flex items-center justify-center text-slate-900 font-bold text-sm shadow-lg border-b-4 border-amber-600">
+                              Profil Pelajar Pancasila
+                            </div>
+                            {/* Pilar */}
+                            <div className="flex justify-between w-3/4 px-2">
+                              <div className="w-16 h-32 bg-slate-300 rounded-sm flex items-center justify-center">
+                                <span className="transform -rotate-90 text-xs font-bold text-slate-800 whitespace-nowrap">Intra</span>
+                              </div>
+                              <div className="w-16 h-32 bg-slate-300 rounded-sm flex items-center justify-center">
+                                <span className="transform -rotate-90 text-xs font-bold text-slate-800 whitespace-nowrap">Ko-7KAIH</span>
+                              </div>
+                              <div className="w-16 h-32 bg-slate-300 rounded-sm flex items-center justify-center">
+                                <span className="transform -rotate-90 text-xs font-bold text-slate-800 whitespace-nowrap">Ekstra</span>
+                              </div>
+                            </div>
+                            {/* Pondasi */}
+                            <div className="w-full h-12 bg-slate-700 flex flex-col items-center justify-center text-slate-200 text-xs font-bold rounded-sm border-t-4 border-slate-600">
+                              <span>Nilai: Ngajeni & Hamemayu Hayuning Bawana</span>
+                            </div>
+                          </div>
+                        )}
+
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* FOOTER & CONTROLS */}
+              <div className="mt-8 border-t border-slate-800/60 pt-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                {/* Presenter Notes */}
+                <div className={`flex-grow ${showNotes ? 'opacity-100' : 'opacity-0 hidden'} transition-opacity duration-300`}>
+                  <div className="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-lg max-w-3xl">
+                    <p className="text-[10px] font-bold text-amber-500 uppercase tracking-wider mb-1">Catatan Fasilitator:</p>
+                    <p className="text-sm text-slate-300 italic leading-relaxed">{activeSlide.notes}</p>
+                  </div>
+                </div>
+
+                {/* Navigasi Prev/Next */}
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <button 
+                    onClick={handlePrev}
+                    className="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition-colors text-lg"
+                    aria-label="Slide Sebelumnya"
+                  >
+                    ←
+                  </button>
+                  <span className="text-xs font-mono text-slate-400">{currentSlide + 1} / {slidesData.length}</span>
+                  <button 
+                    onClick={handleNext}
+                    className="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition-colors text-lg"
+                    aria-label="Slide Selanjutnya"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
